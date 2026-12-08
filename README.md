@@ -1,11 +1,14 @@
 # table-to-till
 
+[![CI](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml/badge.svg)](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml) [![Demo](https://github.com/faressjebali/table-to-till/actions/workflows/pages.yml/badge.svg)](https://faressjebali.github.io/table-to-till/)
+
 **QR ordering at the table, a staff app for the floor, and an agent that types every sale into a
 café's existing till — built for a real coffee shop, shown here with a fictional one.**
 
 > **Highlights**
 > - **Stack:** TypeScript · React + Vite (PWA) · Node.js / Express / Socket.IO / PostgreSQL · Python + pywinauto (Windows UI Automation)
-> - **In numbers:** 4 apps in one repo · ~600 automated tests (Vitest, pytest) · 86-item bilingual menu · 24-table floor plan · ~100 commits by a team of two
+> - **In numbers:** 4 apps in one repo · 600+ automated tests (Vitest, pytest), all green in CI · POS agent: 60/60 orders typed into a till emulator, ~11 s median · 86-item bilingual menu · 24-table floor plan · 100+ commits by a team of two
+> - **Status:** not in production yet — the agent is tested against an emulator of the café's till; installing it on the real till is next
 > - **Live demo:** **[faressjebali.github.io/table-to-till](https://faressjebali.github.io/table-to-till/)** — runs entirely in your browser, fictional data
 
 🇫🇷 [Lire en français](README.fr.md) · The user interfaces, code comments and internal docs are **in
@@ -85,6 +88,19 @@ npm ci && (cd server && npm ci && npm run migrate && npm run seed && npm run dev
 
 Tests: `npm run lint`, then `npm test` in `server/` (needs PostgreSQL), `customer-web/`,
 `staff-app/`, and `python -m pytest` in `pos-agent/`. More in [`demo/README.md`](demo/README.md).
+
+## Measured
+
+| What | Result | Source |
+| --- | --- | --- |
+| Automated tests | **604**, all passing: server 348 (Vitest, real PostgreSQL), QR menu 59, staff app 151, POS agent 46 (pytest) | CI run of 10/12/2026 ([Actions](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml)) |
+| POS agent, orders typed into the till emulator | **60 / 60** succeeded, each one checked in the emulator's log | private benchmark, 09/12/2026, 20 orders each of 1, 3 and 5 items over the 24 tables |
+| Time to type one order (after the first) | median **10.6 s**; 1 item 5.8 s · 3 items 10.8 s · 5 items 17.8 s (means), p95 18.8 s | same run |
+
+The first order of a session takes longer (37.8 s): the agent walks every category once to index
+the product codes on the buttons. The benchmark also caught a bug — an occupied table 10 could be
+mistaken for table 1 — fixed before this run (24 / 30 before the fix). Emulator timings, not the
+real till's. The emulator and the benchmark reproduce a third-party interface, so they stay private.
 
 ## Architecture
 

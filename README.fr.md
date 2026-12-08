@@ -1,12 +1,15 @@
 # table-to-till
 
+[![CI](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml/badge.svg)](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml) [![Demo](https://github.com/faressjebali/table-to-till/actions/workflows/pages.yml/badge.svg)](https://faressjebali.github.io/table-to-till/)
+
 **Commande par QR code à table, app du staff pour la salle, et un agent qui saisit chaque vente
 dans la caisse existante du café — conçu pour un vrai coffee shop, présenté ici avec un café
 fictif.**
 
 > **En bref**
 > - **Stack :** TypeScript · React + Vite (PWA) · Node.js / Express / Socket.IO / PostgreSQL · Python + pywinauto (UI Automation Windows)
-> - **En chiffres :** 4 applications dans un dépôt · ~600 tests automatisés (Vitest, pytest) · menu bilingue de 86 articles · plan de 24 tables · ~100 commits à deux
+> - **En chiffres :** 4 applications dans un dépôt · plus de 600 tests automatisés (Vitest, pytest), tous verts en CI · agent caisse : 60 commandes sur 60 saisies dans un émulateur de la caisse, ~11 s en médiane · menu bilingue de 86 articles · plan de 24 tables · plus de 100 commits à deux
+> - **État :** pas encore en production — l'agent est testé contre un émulateur de la caisse du café ; son installation sur la vraie caisse est la prochaine étape
 > - **Démo en ligne :** **[faressjebali.github.io/table-to-till](https://faressjebali.github.io/table-to-till/)** — tout tourne dans le navigateur, données fictives
 
 🇬🇧 [English version](README.md) · Les interfaces, les commentaires du code et la documentation
@@ -90,6 +93,20 @@ npm ci && (cd server && npm ci && npm run migrate && npm run seed && npm run dev
 
 Tests : `npm run lint`, puis `npm test` dans `server/` (PostgreSQL requis), `customer-web/`,
 `staff-app/`, et `python -m pytest` dans `pos-agent/`. Détails dans [`demo/README.md`](demo/README.md).
+
+## Mesures
+
+| Quoi | Résultat | Source |
+| --- | --- | --- |
+| Tests automatisés | **604**, tous réussis : serveur 348 (Vitest, vraie base PostgreSQL), menu QR 59, app staff 151, agent caisse 46 (pytest) | CI du 10/12/2026 ([Actions](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml)) |
+| Agent caisse, commandes saisies dans l'émulateur | **60 / 60** réussies, chacune vérifiée dans le journal de l'émulateur | mesure privée du 09/12/2026, 20 commandes de 1, 3 et 5 articles sur les 24 tables |
+| Temps de saisie d'une commande (après la première) | médiane **10,6 s** ; 1 article 5,8 s · 3 articles 10,8 s · 5 articles 17,8 s (moyennes), p95 18,8 s | même mesure |
+
+La première commande d'une session est plus longue (37,8 s) : l'agent parcourt une fois toutes
+les catégories pour indexer les codes produit des boutons. La mesure a aussi trouvé un bug (la
+table 10 occupée pouvait être prise pour la table 1), corrigé avant cette mesure (24 / 30 avant).
+Temps de l'émulateur, pas de la vraie caisse. L'émulateur et la mesure reproduisent une interface
+tierce : ils restent privés.
 
 ## Architecture
 
