@@ -98,7 +98,10 @@ class EcranUia:
         if plan is None:
             return False
         for bouton in plan.descendants(control_type='Button'):
-            if numero in _textes(bouton):
+            # Textes du bouton : numéro, couverts, heure (`['10', '1', '00:36']`). Seul le premier
+            # compte, sinon la table 1 ouvrirait la table 10 occupée par un couvert.
+            textes = _textes(bouton)
+            if textes and textes[0] == numero:
                 bouton.invoke()
                 return True
         return False

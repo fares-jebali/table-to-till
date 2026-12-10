@@ -152,7 +152,17 @@ class CaisseLegacy:
                 self._ecran.etat() == 'saisie' and self._ecran.table_ouverte() == table
             )
 
-        self._attendre(ouverte, 'SCREEN_UNEXPECTED', f'ouverture de la table {table}')
+        try:
+            self._attendre(ouverte, 'SCREEN_UNEXPECTED', f'ouverture de la table {table}')
+        except EchecCaisse:
+            if self._ecran.message() is None and self._ecran.etat() == 'saisie':
+                # Autre table ouverte, rien n'est tapé : QUITTER, sinon toutes les tâches
+                # suivantes échouent sur l'écran de saisie.
+                self._journal.warning(
+                    'table %s ouverte au lieu de %s : QUITTER', self._ecran.table_ouverte(), table
+                )
+                self._sortir()
+            raise
         if self._ecran.choix_ticket_ouvert():
             # Plusieurs tickets : lequel compléter arrive plus tard. Le plan reste ouvert.
             self._ecran.fermer_choix_ticket()

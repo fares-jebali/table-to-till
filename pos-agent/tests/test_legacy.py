@@ -111,6 +111,20 @@ def test_table_absente_ou_a_plusieurs_tickets():
     assert legacy.commandes == []
 
 
+def test_autre_table_ouverte_sortir_pour_ne_pas_bloquer_la_suite():
+    legacy = FausseLegacy(etat='plan')
+    legacy.mauvaise_table['5'] = '7'
+    agent = caisse(legacy)
+    erreur = echec(legacy, commande(5, ('10', 1)))
+    assert (erreur.erreur, erreur.etape) == ('SCREEN_UNEXPECTED', 'ouverture de la table 5')
+    assert legacy.actions[-1] == 'QUITTER'
+    assert legacy.commandes == []
+    # La tâche suivante repart de l'écran PIN.
+    del legacy.mauvaise_table['5']
+    agent.executer(commande(7, ('10', 1)))
+    assert [table for table, _ in legacy.commandes] == ['7']
+
+
 def test_fresh_blends_affiche_express_sortir_et_nouveau_pin():
     legacy = FausseLegacy()
     legacy.bug_fresh_blends = 1

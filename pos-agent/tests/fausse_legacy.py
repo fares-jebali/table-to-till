@@ -28,6 +28,8 @@ class FausseLegacy:
         self.message_: str | None = None
         self.tables = {'5', '7'}
         self.plusieurs_tickets: set[str] = set()
+        # Table touchée → table qui s'ouvre à sa place (bouton mal reconnu).
+        self.mauvaise_table: dict[str, str] = {}
         # Nombre de connexions où « FRESH BLENDS » s'affiche « Express ».
         self.bug_fresh_blends = 0
         self.choix_option = False
@@ -64,6 +66,7 @@ class FausseLegacy:
         if numero in self.plusieurs_tickets:
             self.choix_ticket = True
             return True
+        numero = self.mauvaise_table.get(numero, numero)
         self.table = numero
         self._etat = 'saisie'
         self.lignes_ = list(self.envoyees.get(numero, []))
