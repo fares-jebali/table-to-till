@@ -1,6 +1,6 @@
 # table-to-till
 
-[![CI](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml/badge.svg)](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml) [![Demo](https://github.com/faressjebali/table-to-till/actions/workflows/pages.yml/badge.svg)](https://faressjebali.github.io/table-to-till/)
+[![CI](https://github.com/fares-jebali/table-to-till/actions/workflows/ci.yml/badge.svg)](https://github.com/fares-jebali/table-to-till/actions/workflows/ci.yml) [![Demo](https://github.com/fares-jebali/table-to-till/actions/workflows/pages.yml/badge.svg)](https://fares-jebali.github.io/table-to-till/)
 
 **Commande par QR code à table, app du staff pour la salle, et un agent qui saisit chaque vente
 dans la caisse existante du café — conçu pour un vrai coffee shop, présenté ici avec un café
@@ -10,7 +10,7 @@ fictif.**
 > - **Stack :** TypeScript · React + Vite (PWA) · Node.js / Express / Socket.IO / PostgreSQL · Python + pywinauto (UI Automation Windows)
 > - **En chiffres :** 4 applications dans un dépôt · plus de 600 tests automatisés (Vitest, pytest), tous verts en CI · agent caisse : 60 commandes sur 60 saisies dans un émulateur de la caisse, ~11 s en médiane · menu bilingue de 86 articles · plan de 24 tables · plus de 100 commits à deux
 > - **État :** pas encore en production — l'agent est testé contre un émulateur de la caisse du café ; son installation sur la vraie caisse est la prochaine étape
-> - **Démo en ligne :** **[faressjebali.github.io/table-to-till](https://faressjebali.github.io/table-to-till/)** — tout tourne dans le navigateur, données fictives
+> - **Démo en ligne :** **[fares-jebali.github.io/table-to-till](https://fares-jebali.github.io/table-to-till/)** — tout tourne dans le navigateur, données fictives
 
 🇬🇧 [English version](README.md) · Les interfaces, les commentaires du code et la documentation
 interne sont **en français** (le café est en Tunisie).
@@ -68,7 +68,7 @@ ventes réelles.
 
 ## Essayer
 
-**En ligne :** [la démo](https://faressjebali.github.io/table-to-till/) montre les deux téléphones
+**En ligne :** [la démo](https://fares-jebali.github.io/table-to-till/) montre les deux téléphones
 côte à côte. Commandez depuis la table 7 à gauche, confirmez comme serveur à droite, puis
 connectez-vous en `barista` ou `cuisinier` (mot de passe `demo`) et appuyez sur **Prêt**. Rien ne
 quitte votre navigateur.
@@ -76,7 +76,7 @@ quitte votre navigateur.
 **En local, en mode démo** (Node 22, sans base de données ni `.env`) :
 
 ```bash
-git clone https://github.com/faressjebali/table-to-till.git && cd table-to-till
+git clone https://github.com/fares-jebali/table-to-till.git && cd table-to-till
 (cd customer-web && npm ci) && (cd staff-app && npm ci)
 npm run demo        # → http://localhost:4173/
 ```
@@ -98,7 +98,7 @@ Tests : `npm run lint`, puis `npm test` dans `server/` (PostgreSQL requis), `cus
 
 | Quoi | Résultat | Source |
 | --- | --- | --- |
-| Tests automatisés | **604**, tous réussis : serveur 348 (Vitest, vraie base PostgreSQL), menu QR 59, app staff 151, agent caisse 46 (pytest) | CI du 10/12/2026 ([Actions](https://github.com/faressjebali/table-to-till/actions/workflows/ci.yml)) |
+| Tests automatisés | **604**, tous réussis : serveur 348 (Vitest, vraie base PostgreSQL), menu QR 59, app staff 151, agent caisse 46 (pytest) | CI du 10/12/2026 ([Actions](https://github.com/fares-jebali/table-to-till/actions/workflows/ci.yml)) |
 | Agent caisse, commandes saisies dans l'émulateur | **60 / 60** réussies, chacune vérifiée dans le journal de l'émulateur | mesure privée du 09/12/2026, 20 commandes de 1, 3 et 5 articles sur les 24 tables |
 | Temps de saisie d'une commande (après la première) | médiane **10,6 s** ; 1 article 5,8 s · 3 articles 10,8 s · 5 articles 17,8 s (moyennes), p95 18,8 s | même mesure |
 
